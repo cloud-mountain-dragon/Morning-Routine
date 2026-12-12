@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#FDF8F0" />
+  <meta name="description" content="A serene, voice-guided daily morning mobility routine PWA with sunrise ambience." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Morning Flow" />
+
+  <title>Morning Flow — Daily Mobility</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-mode="idle">
+  <!-- Ambient Sunrise & Swaying Botanical Background -->
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="sun-orb"></div>
+    <div class="sunbeam sunbeam-1"></div>
+    <div class="sunbeam sunbeam-2"></div>
+    <div class="sunbeam sunbeam-3"></div>
+
+    <!-- Top-left gently swaying sage branch -->
+    <svg class="botanical botanical-top-left" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="sway-branch-a">
+        <path d="M-10 -6 C38 42, 86 92, 138 156" stroke="#7A9678" stroke-width="2.2" stroke-linecap="round" opacity="0.34" />
+        <path d="M24 26 C56 12, 88 22, 92 48 C64 56, 36 48, 24 26 Z" fill="#89A686" opacity="0.24" />
+        <path d="M58 62 C36 90, 42 122, 68 128 C78 100, 74 74, 58 62 Z" fill="#729070" opacity="0.22" />
+        <path d="M84 94 C118 82, 148 94, 152 120 C124 128, 98 118, 84 94 Z" fill="#9BB696" opacity="0.26" />
+        <path d="M114 128 C96 154, 102 182, 126 186 C136 162, 130 140, 114 128 Z" fill="#7D9B7B" opacity="0.2" />
+      </g>
+    </svg>
+
+    <!-- Bottom-right gently swaying botanical leaves -->
+    <svg class="botanical botanical-bottom-right" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="sway-branch-b">
+        <path d="M248 244 C196 196, 152 146, 98 84" stroke="#7A9678" stroke-width="2.2" stroke-linecap="round" opacity="0.32" />
+        <path d="M204 202 C170 218, 138 208, 134 180 C162 172, 190 180, 204 202 Z" fill="#88A585" opacity="0.22" />
+        <path d="M168 164 C192 134, 186 102, 158 96 C148 124, 152 150, 168 164 Z" fill="#6F8D6D" opacity="0.2" />
+        <path d="M134 124 C102 138, 74 126, 70 100 C98 92, 122 102, 134 124 Z" fill="#9CB697" opacity="0.24" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Main 100dvh Mobile-First App Container -->
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="topTitle" class="top-title">Morning Flow</span>
+      </div>
+
+      <div class="top-bar-actions">
+        <button
+          id="editBtn"
+          class="icon-pill-btn"
+          type="button"
+          aria-label="Edit Routine"
+          title="Edit Routine"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span class="icon-pill-label">Edit</span>
+        </button>
+
+        <button
+          id="ambientToggleBtn"
+          class="icon-circle-btn is-on"
+          type="button"
+          aria-label="Toggle Morning Ambience"
+          aria-pressed="true"
+          title="Morning Ambience (Breeze & Birdsong)"
+        >
+          <!-- Sound On icon -->
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+            <path class="wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path class="wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <!-- Sound Off icon -->
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Overall Session Progress Strip (visible during workout) -->
+    <div id="sessionProgressWrap" class="session-progress-wrap hidden" aria-hidden="true">
+      <div class="session-progress-track">
+        <div id="sessionProgressFill" class="session-progress-fill"></div>
+      </div>
+      <div class="session-meta-row">
+        <span id="phaseBadge" class="phase-badge">Standing Activation</span>
+        <span id="stepCounter" class="step-counter">1 / 20</span>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Welcome / Ready Screen -->
+    <main id="welcomeView" class="view view-welcome">
+      <div class="welcome-center">
+        <div class="sunrise-emblem" aria-hidden="true">
+          <div class="sunrise-emblem-ring"></div>
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="30" r="14" fill="#EBB76E" opacity="0.92" />
+            <path d="M16 44 C22 35, 30 34, 32 45 C26 46, 20 46, 16 44 Z" fill="#6E8F6D" />
+            <path d="M48 43 C42 34, 34 35, 32 45 C38 46, 44 45, 48 43 Z" fill="#577656" />
+          </svg>
+        </div>
+
+        <p id="greetingText" class="eyebrow-text">Good Morning</p>
+        <h1 class="welcome-heading">Wake Up &amp; Move</h1>
+        <p class="welcome-subtitle">
+          A calm, sound-guided mobility sequence to open your spine, hips, and breath.
+        </p>
+
+        <div class="summary-pills">
+          <div class="summary-pill">
+            <span id="summaryCount" class="summary-value">20</span>
+            <span class="summary-label">Moves</span>
+          </div>
+          <div class="summary-divider" aria-hidden="true"></div>
+          <div class="summary-pill">
+            <span id="summaryDuration" class="summary-value">13m 20s</span>
+            <span class="summary-label">Total Flow</span>
+          </div>
+          <div class="summary-divider" aria-hidden="true"></div>
+          <div class="summary-pill">
+            <span id="summaryBuffer" class="summary-value">10s</span>
+            <span class="summary-label">Transitions</span>
+          </div>
+        </div>
+
+        <div id="phaseChips" class="phase-chips" aria-label="Flow phases">
+          <span class="phase-chip">Standing</span>
+          <span class="phase-chip">Mat Flow</span>
+          <span class="phase-chip">Hips &amp; Back</span>
+          <span class="phase-chip">Cooldown</span>
+        </div>
+      </div>
+
+      <div class="welcome-footer">
+        <button id="beginFlowBtn" class="primary-cta-btn" type="button">
+          <span>Begin Morning Flow</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z" />
+          </svg>
+        </button>
+        <p class="welcome-hint">Morning breeze, gentle stream &amp; acoustic cues</p>
+      </div>
+    </main>
+
+    <!-- VIEW 2: Active Workout & Transition View -->
+    <main id="sessionView" class="view view-session hidden" aria-live="polite">
+      <div class="stage-card">
+        <div id="statePill" class="state-pill">Get Ready</div>
+
+        <h2 id="exerciseName" class="exercise-name">Lymphatic Hops</h2>
+        <p id="exerciseCue" class="exercise-cue">
+          Lightly bounce on the balls of your feet with loose, relaxed arms.
+        </p>
+
+        <!-- Progress Ring + Large Countdown -->
+        <div class="timer-ring-container">
+          <svg class="timer-ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringActiveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#87A685" />
+                <stop offset="100%" stop-color="#587857" />
+              </linearGradient>
+              <linearGradient id="ringRestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ECC17B" />
+                <stop offset="100%" stop-color="#D49152" />
+              </linearGradient>
+            </defs>
+            <circle class="timer-ring-track" cx="120" cy="120" r="102" />
+            <circle id="timerRingProgress" class="timer-ring-progress" cx="120" cy="120" r="102" />
+          </svg>
+
+          <div class="timer-center-content">
+            <div id="timerDigits" class="timer-digits">10</div>
+            <div id="timerSubLabel" class="timer-sublabel">seconds</div>
+            <div id="sideCuePill" class="side-cue-pill hidden">Switch Sides</div>
+          </div>
+        </div>
+
+        <!-- Subtle Up-Next Preview -->
+        <div id="upNextBar" class="up-next-bar">
+          <span class="up-next-tag">Up next</span>
+          <span id="upNextName" class="up-next-name">Lymphatic Twists</span>
+        </div>
+      </div>
+
+      <!-- One-Handed Bottom Transport Controls -->
+      <nav class="transport-dock" aria-label="Workout controls">
+        <button id="resetBtn" class="transport-btn" type="button" aria-label="Reset workout">
+          <span class="transport-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </span>
+          <span class="transport-label">Reset</span>
+        </button>
+
+        <button id="prevBtn" class="transport-btn" type="button" aria-label="Previous exercise">
+          <span class="transport-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="19 20 9 12 19 4 19 20" fill="currentColor" stroke="none" />
+              <line x1="5" y1="5" x2="5" y2="19" />
+            </svg>
+          </span>
+          <span class="transport-label">Prev</span>
+        </button>
+
+        <button id="playPauseBtn" class="transport-primary-btn" type="button" aria-label="Pause workout">
+          <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4.5" width="4.2" height="15" rx="1.6" />
+            <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.6" />
+          </svg>
+          <svg id="playIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7.5 4.86v14.28a1 1 0 0 0 1.54.84l11.1-7.14a1 1 0 0 0 0-1.68L9.04 4.02a1 1 0 0 0-1.54.84Z" />
+          </svg>
+        </button>
+
+        <button id="skipBtn" class="transport-btn" type="button" aria-label="Skip to next">
+          <span class="transport-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none" />
+              <line x1="19" y1="5" x2="19" y2="19" />
+            </svg>
+          </span>
+          <span class="transport-label">Skip</span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- VIEW 3: Peaceful Completion Screen -->
+    <main id="completeView" class="view view-complete hidden">
+      <div class="complete-center">
+        <div class="complete-halo" aria-hidden="true">
+          <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="36" cy="36" r="34" fill="#F2C783" opacity="0.25" />
+            <circle cx="36" cy="36" r="24" fill="#6F906E" opacity="0.18" />
+            <path d="M25 36.5 L32.5 44 L47 28" stroke="#4D6E4C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <p class="eyebrow-text">Session Complete</p>
+        <h1 class="complete-heading">Body Awake, Mind Clear</h1>
+        <p class="complete-subtitle">
+          Carry this warmth and ease with you into the rest of your day.
+        </p>
+
+        <div class="complete-stats">
+          <div class="stat-box">
+            <span id="completeMovesCount" class="stat-value">20</span>
+            <span class="stat-label">Moves Completed</span>
+          </div>
+          <div class="stat-box">
+            <span id="completeTotalTime" class="stat-value">13m 20s</span>
+            <span class="stat-label">Mindful Minutes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="complete-footer">
+        <button id="restartBtn" class="primary-cta-btn" type="button">
+          <span>Flow Again</span>
+        </button>
+        <button id="backHomeBtn" class="secondary-cta-btn" type="button">
+          <span>Back to Morning Home</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Routine Bottom-Sheet Drawer -->
+  <div id="editorBackdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <section
+      id="editorDrawer"
+      class="drawer-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="editorTitle"
+    >
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="drawer-header">
+        <div>
+          <h2 id="editorTitle" class="drawer-title">Edit Routine</h2>
+          <p id="editorSubtitle" class="drawer-subtitle">20 moves · 13m 20s total</p>
+        </div>
+        <button id="closeEditorBtn" class="icon-circle-btn drawer-close-btn" type="button" aria-label="Close editor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Transition Buffer Setting -->
+      <div class="drawer-setting-bar">
+        <div>
+          <div class="setting-title">Transition Buffer</div>
+          <div class="setting-desc">Stream ambience &amp; 3-2-1 countdown between moves</div>
+        </div>
+        <div class="stepper">
+          <button id="bufferMinusBtn" class="stepper-btn" type="button" aria-label="Decrease transition buffer">−</button>
+          <span id="bufferValueLabel" class="stepper-value">10s</span>
+          <button id="bufferPlusBtn" class="stepper-btn" type="button" aria-label="Increase transition buffer">+</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Exercise List -->
+      <div id="editorList" class="drawer-list"></div>
+
+      <!-- Sticky Footer Actions -->
+      <div class="drawer-footer">
+        <div class="drawer-footer-top">
+          <button id="addExerciseBtn" class="ghost-action-btn" type="button">+ Add Move</button>
+          <button id="resetDefaultsBtn" class="ghost-action-btn danger-ghost" type="button">Reset Defaults</button>
+        </div>
+        <button id="saveEditorBtn" class="primary-cta-btn drawer-save-btn" type="button">
+          Save Changes
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script defer src="./data/routine-fallback.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/timer.js"></script>
+  <script defer src="./js/wakeLock.js"></script>
+  <script defer src="./js/editor.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
