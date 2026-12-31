@@ -1,0 +1,350 @@
+[
+  {
+    "id": "eq-butzen2019-1-2",
+    "title": "常规 SC 与 S 相软充电电荷转移效率标度律",
+    "paper": "Butzen & Steyaert (JSSC 2019)",
+    "eqRef": "Eq. (1) & Eq. (2)",
+    "category": "软充电基本原理",
+    "latex": "\\text{常规 SC: } \\frac{q}{E_{cs}} \\propto \\frac{1}{\\Delta V} \\qquad \\xrightarrow{\\text{S 相软充电}} \\qquad \\frac{q}{E_{cs}} \\propto \\frac{S}{\\Delta V}",
+    "assumptions": "电容在压差 ΔV 间完成电荷共享；多相软充电将总压摆均分为 S 个等距中间步。",
+    "notes": "打破传统 SC 必须限制小 ΔV（固定 iVCR）的理论根基：只要软充电步数 S 足够大，允许飞跨电容在 0 到 Vin 间全摆幅工作仍可获得高效率。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "q", "meaning": "单次转移的电荷量", "unit": "C" },
+      { "symbol": "E_{cs}", "meaning": "电荷共享耗散能量", "unit": "J" },
+      { "symbol": "\\Delta V", "meaning": "飞跨电容两端电压总摆幅", "unit": "V" },
+      { "symbol": "S", "meaning": "软充电分步相数", "unit": "无量纲" }
+    ]
+  },
+  {
+    "id": "eq-butzen2019-3",
+    "title": "CSCR 归一化单周期输出电荷方程",
+    "paper": "Butzen & Steyaert (JSSC 2019)",
+    "eqRef": "Eq. (3)",
+    "category": "核心电荷与回转器模型",
+    "latex": "\\frac{q_{\\text{out}}}{C_{\\text{tot}}} = \\frac{M+2}{M+1} V_{\\text{in}} - \\frac{M+N+4}{(M+1)(N+1)} V_{\\text{out}}",
+    "assumptions": "稳态运行；电荷转移 100% 完成（忽略有限开关电阻）；Vss = 0；输出端具备无限大去耦电容（Vout 恒定）。降压与升压均适用。",
+    "notes": "随 M, N 增大，第二项趋于 0，q_out/C_tot 收敛至恒定值 Vin，完全独立于 VCR，表现出理想压控电流源（回转器）行为。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "q_{\\text{out}}", "meaning": "单开关周期注入输出端的净电荷", "unit": "C" },
+      { "symbol": "C_{\\text{tot}}", "meaning": "所有移相子核心飞跨电容总和", "unit": "F" },
+      { "symbol": "M, N", "meaning": "顶侧与底侧软充电中间相数量", "unit": "无量纲" },
+      { "symbol": "V_{\\text{in}}, V_{\\text{out}}", "meaning": "输入电压与输出电压", "unit": "V" }
+    ]
+  },
+  {
+    "id": "eq-butzen2019-4",
+    "title": "CSCR 归一化单周期输入电荷方程",
+    "paper": "Butzen & Steyaert (JSSC 2019)",
+    "eqRef": "Eq. (4)",
+    "category": "核心电荷与回转器模型",
+    "latex": "\\frac{q_{\\text{in}}}{C_{\\text{tot}}} = \\frac{1}{M+1} V_{\\text{in}} + \\frac{MN + M - 2}{(M+1)(N+1)} V_{\\text{out}}",
+    "assumptions": "与 Eq. (3) 相同（稳态、完全建立、Vss = 0、输出无限去耦）。",
+    "notes": "随 M, N 增大，q_in/C_tot 收敛至 Vout（与 VCR 成正比），从而使理想效率 η = (q_out·Vout)/(q_in·Vin) 趋近 100%。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "q_{\\text{in}}", "meaning": "单开关周期从输入电源抽取的净电荷", "unit": "C" },
+      { "symbol": "C_{\\text{tot}}", "meaning": "总飞跨电容值", "unit": "F" },
+      { "symbol": "M, N", "meaning": "顶/底软充电中间相数量", "unit": "无量纲" }
+    ]
+  },
+  {
+    "id": "eq-butzen2019-5",
+    "title": "理想无损回转器二端口矩阵",
+    "paper": "Butzen & Steyaert (JSSC 2019)",
+    "eqRef": "Eq. (5)",
+    "category": "核心电荷与回转器模型",
+    "latex": "\\begin{bmatrix} I_{\\text{in}} \\\\ I_{\\text{out}} \\end{bmatrix} = \\begin{bmatrix} 0 & Y \\\\ Y & 0 \\end{bmatrix} \\begin{bmatrix} V_{\\text{in}} \\\\ V_{\\text{out}} \\end{bmatrix}",
+    "assumptions": "极限情况 M, N → ∞；I_in 流入输入端，I_out 流出输出端供给负载。",
+    "notes": "端口电流仅取决于另一端电压，输入功率 P_in = Vin·Iin = Y·Vin·Vout 与输出功率 P_out = Vout·Iout 严格相等（100% 无损）。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "I_{\\text{in}}, I_{\\text{out}}", "meaning": "平均输入电流与平均输出电流", "unit": "A" },
+      { "symbol": "Y", "meaning": "回转（跨）电导", "unit": "S (A/V)" }
+    ]
+  },
+  {
+    "id": "eq-butzen2019-6-9",
+    "title": "有限 M, N 等效回转器网络参数 (Y, R_A, R_B, R_C)",
+    "paper": "Butzen & Steyaert (JSSC 2019)",
+    "eqRef": "Eq. (6)–(9), Fig. 9",
+    "category": "核心电荷与回转器模型",
+    "latex": "\\begin{aligned} Y &= f_{\\text{sw}} C_{\\text{tot}} \\frac{MN + N + M}{(M+1)(N+1)}, \\qquad R_A = \\frac{-1}{f_{\\text{sw}} C_{\\text{tot}}} (M+1)(N+1) \\\\ R_B &= \\frac{1}{f_{\\text{sw}} C_{\\text{tot}}} \\frac{(M+1)(N+1)}{M+2}, \\qquad R_C = \\frac{1}{f_{\\text{sw}} C_{\\text{tot}}} \\frac{(M+1)(N+1)}{N+2} \\end{aligned}",
+    "assumptions": "由 Eq. (3)–(4) 结合 I = f_sw·q 精确映射至 Fig. 9 的含寄生电阻回转器拓扑。",
+    "notes": "注意 R_A 为负值，与桥接电阻 R_C 并联后等效给出 Eq. (4) 中的 1/(M+1) 输入电导项；所有电导均与 f_sw 严格成正比，直接支撑变频音频电流调制。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "f_{\\text{sw}}", "meaning": "单核心完整循环的开关频率（NOC 时钟为 2(1+M+N)·f_sw）", "unit": "Hz" },
+      { "symbol": "Y", "meaning": "等效回转跨导", "unit": "S" },
+      { "symbol": "R_A", "meaning": "输入端等效并联负电阻", "unit": "\\Omega" },
+      { "symbol": "R_B", "meaning": "输出端等效并联电阻", "unit": "\\Omega" },
+      { "symbol": "R_C", "meaning": "输入-输出跨接电阻", "unit": "\\Omega" }
+    ]
+  },
+  {
+    "id": "eq-butzen2019-eff",
+    "title": "CSCR 理想本征效率公式",
+    "paper": "Butzen & Steyaert (JSSC 2019)",
+    "eqRef": "Sec. III-A, Fig. 10",
+    "category": "核心电荷与回转器模型",
+    "latex": "\\eta_{\\text{int}} = \\frac{P_{\\text{out}}}{P_{\\text{in}}} = \\frac{q_{\\text{out}} V_{\\text{out}}}{q_{\\text{in}} V_{\\text{in}}}",
+    "assumptions": "仅计入本征电荷共享损耗，不含晶体管栅极驱动、静态泄漏及不完全建立损耗。",
+    "notes": "用于快速评估不同 (M, N) 在目标 VCR 区间内的理论效率上限；M=N=4 在 VCR=0.5 时达 85.71%，在 VCR≈0.6 时达峰值 ~86.6%。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "\\eta_{\\text{int}}", "meaning": "本征转换效率", "unit": "无量纲 (%)" },
+      { "symbol": "P_{\\text{out}}, P_{\\text{in}}", "meaning": "输出功率与输入功率", "unit": "W" }
+    ]
+  },
+  {
+    "id": "eq-butzen2019-11",
+    "title": "对称拓扑 (M=N) 单周期本征能量损耗",
+    "paper": "Butzen & Steyaert (JSSC 2019)",
+    "eqRef": "Eq. (11)",
+    "category": "损耗与功率密度优化",
+    "latex": "E_{\\text{int}} = \\frac{C_{\\text{tot}}}{M+1} \\left( V_{\\text{in}}^2 - 2 V_{\\text{out}} \\frac{M+2}{M+1} (V_{\\text{in}} - V_{\\text{out}}) \\right)",
+    "assumptions": "假设对称软充电相数 M = N，且开关尺寸足够大使得不完全建立对本征损耗的影响可忽略。",
+    "notes": "对足够大的 M，E_int 与 1/M 近似成反比；经代数展开可验证其恒等于 q_in·Vin − q_out·Vout。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "E_{\\text{int}}", "meaning": "单开关周期的本征电荷共享损耗能量", "unit": "J" },
+      { "symbol": "M", "meaning": "对称软充电中间相数 (M = N)", "unit": "无量纲" }
+    ]
+  },
+  {
+    "id": "eq-butzen2019-12-15",
+    "title": "CSCR 功率密度优化标度律（低/高功率密度区间）",
+    "paper": "Butzen & Steyaert (JSSC 2019)",
+    "eqRef": "Eq. (10), (12)–(15), Fig. 12",
+    "category": "损耗与功率密度优化",
+    "latex": "\\text{低 } P_D: \\begin{cases} G'_{\\text{tot}} \\propto P_D \\\\ P_N,\\, M \\propto 1 \\end{cases} \\qquad \\text{高 } P_D: \\begin{cases} P_N,\\, G'_{\\text{tot}} \\propto P_D^{1/3} \\\\ M \\propto P_D^{-1/3} \\end{cases}",
+    "assumptions": "固定 VCR 下维持恒定最优电荷建立度（RC·f_sw·p = const），并满足 f_sw ∝ P_D 与 M^2/G'_tot ∝ 1/f_sw。",
+    "notes": "高功率密度下 M 随 P_D^(-1/3) 递减，进入第三区间后数值优化给出最佳效率–功率密度折中点为 M = 4（本课题 AP3 核心依据）。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "P_D", "meaning": "输出功率密度", "unit": "W/mm^2" },
+      { "symbol": "G'_{\\text{tot}}", "meaning": "单位面积总开关电导", "unit": "S/mm^2" },
+      { "symbol": "P_N", "meaning": "归一化总损耗 P_losses / P_out", "unit": "无量纲" }
+    ]
+  },
+  {
+    "id": "eq-m4-charge",
+    "title": "本课题特化：M = N = 4 精确输出与输入电荷方程",
+    "paper": "本课题推导 (基于 Butzen 2019 Eq. 3–4)",
+    "eqRef": "M=N=4 代入 Eq. (3)–(4)",
+    "category": "本课题 M=N=4 音频专项",
+    "latex": "\\frac{q_{\\text{out}}}{C_{\\text{tot}}} = \\frac{6}{5} V_{\\text{in}} - \\frac{12}{25} V_{\\text{out}} = 1.2 V_{\\text{in}} - 0.48 V_{\\text{out}}, \\qquad \\frac{q_{\\text{in}}}{C_{\\text{tot}}} = \\frac{1}{5} V_{\\text{in}} + \\frac{18}{25} V_{\\text{out}} = 0.2 V_{\\text{in}} + 0.72 V_{\\text{out}}",
+    "assumptions": "M = N = 4（9 核心，18 时钟相）；稳态完全建立；正向 Source 模式。",
+    "notes": "输出方程中 −0.48·Vout 项表明 M=N=4 显著偏离理想恒流回转器：当 Vout 在 0.2·Vin 至 0.8·Vin 间摆动时，单位周期输出电荷下降 26.1%，导致开环 f_sw 正弦调制必然产生严重谐波失真（THD），必须引入 AP5 闭环控制。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "q_{\\text{out}} / C_{\\text{tot}}", "meaning": "M=N=4 归一化输出电荷", "unit": "V" },
+      { "symbol": "q_{\\text{in}} / C_{\\text{tot}}", "meaning": "M=N=4 归一化输入电荷", "unit": "V" }
+    ]
+  },
+  {
+    "id": "eq-m4-gyrator",
+    "title": "本课题特化：M = N = 4 回转器参数与音频动态微分方程",
+    "paper": "本课题推导 (AP2/AP5)",
+    "eqRef": "M=N=4 衍生模型",
+    "category": "本课题 M=N=4 音频专项",
+    "latex": "Y = 0.96 f_{\\text{sw}} C_{\\text{tot}}, \\quad C_L \\frac{dV_{\\text{out}}}{dt} + \\frac{V_{\\text{out}}}{R_L} + 0.48 C_{\\text{tot}} f_{\\text{sw}}(t) V_{\\text{out}}(t) = 1.2 C_{\\text{tot}} V_{\\text{in}} f_{\\text{sw}}(t)",
+    "assumptions": "准静态平均模型（开关频率 f_sw 远高于音频信号带宽 f_audio）；忽略开关导通电阻。",
+    "notes": "方程左端存在乘积双线性项 f_sw(t)·V_out(t)，揭示了开环音频频率调制产生二次及高次谐波的直接机理。",
+    "verificationTag": "derived",
+    "symbols": [
+      { "symbol": "C_L, R_L", "meaning": "音频负载等效电容与电阻（如 Piezo-MEMS）", "unit": "F, \\Omega" },
+      { "symbol": "f_{\\text{sw}}(t)", "meaning": "音频调制的时变开关频率", "unit": "Hz" }
+    ]
+  },
+  {
+    "id": "eq-m4-topology-counts",
+    "title": "CSCR 核心数、时钟相数与 Outphasing 节点缩减关系",
+    "paper": "Butzen & Steyaert (JSSC 2019)",
+    "eqRef": "Sec. II-C & Sec. IV",
+    "category": "本课题 M=N=4 音频专项",
+    "latex": "N_{\\text{cores}} = 1 + M + N = 9, \\quad N_{\\text{phases}} = 2(1 + M + N) = 18, \\quad N_{\\text{rails}}^{\\text{out}} = \\frac{M+N}{2} = 4",
+    "assumptions": "偶数 M, N（本课题 M = N = 4）且启用 Outphasing（软充电相宽翻倍为 2 拍）。",
+    "notes": "启用 Outphasing 后中间轨从 8 条（T1–T4, B1–B4）减半为 4 条（T1–T2, B1–B2），连接至中间轨的开关数同步减半。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "N_{\\text{cores}}", "meaning": "移相子核心总数", "unit": "个" },
+      { "symbol": "N_{\\text{phases}}", "meaning": "单周期非交叠时钟相数", "unit": "相" },
+      { "symbol": "N_{\\text{rails}}^{\\text{out}}", "meaning": "启用 Outphasing 后的物理中间节点数", "unit": "条" }
+    ]
+  },
+  {
+    "id": "eq-butzen2016-spcr",
+    "title": "SPCR 底板寄生损耗缩减与核心数约束",
+    "paper": "Butzen & Steyaert (JSSC 2016)",
+    "eqRef": "Eq. (1)–(3)",
+    "category": "前导软充电基础 (2016–2017)",
+    "latex": "\\eta_{\\max} = \\frac{1}{1 + \\sqrt{\\alpha_{\\text{BP}} K_{\\text{BP}} K_c}}, \\qquad P_{\\text{BP,SPCR}} = \\frac{P_{\\text{BP,regular}}}{\\text{CRS} + 1} \\quad (N \\ge \\text{CRS} + 1)",
+    "assumptions": "忽略二阶顶板寄生耦合效应；N 个相移核心具备 CRS 个寄生电荷再分配中间电平。",
+    "notes": "证明利用多相核心与电荷再分配母线可按 (CRS+1) 倍任意压低底板寄生损耗，打破片上电容 α_BP 天花板。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "\\alpha_{\\text{BP}}", "meaning": "底板寄生电容与飞跨电容比值 C_BP / C_fly", "unit": "无量纲" },
+      { "symbol": "\\text{CRS}", "meaning": "寄生电荷再分配步数 / 中间电平数", "unit": "无量纲" },
+      { "symbol": "N", "meaning": "时间交错移相核心总数", "unit": "个" }
+    ]
+  },
+  {
+    "id": "eq-butzen2017-so-msc",
+    "title": "SO 与 MSC 联合软充电损耗与 Dickson SSL 拓扑因子",
+    "paper": "Butzen & Steyaert (JSSC 2017)",
+    "eqRef": "Eq. (4)–(6) & Eq. (9)",
+    "category": "前导软充电基础 (2016–2017)",
+    "latex": "P_{cs,\\text{SO+MSC}} \\propto \\frac{q^2}{2M C_k} = \\frac{q^2}{S C_k}, \\qquad K_{c,\\text{sc}} = \\frac{N-1}{N^2}\\left(1 + \\frac{N-2}{S}\\right)",
+    "assumptions": "N:1 Dickson 变换器中所有电容-电容电荷转移均采用 S 步软充电（仅首末两级与固定电压源间保持硬充）。",
+    "notes": "SO 零增管即带来 2 倍降损，结合 MSC 实现 S 倍电荷共享降损，是 2019 年 CSCR 打破固定变比的直接思想前驱。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "S", "meaning": "软充电因子（纯 MSC 为 M，SO+MSC 联合为 2M）", "unit": "无量纲" },
+      { "symbol": "K_{c,\\text{sc}}", "meaning": "软充电改进后的 SSL 电容拓扑因子", "unit": "无量纲" },
+      { "symbol": "C_k", "meaning": "第 k 级飞跨电容", "unit": "F" }
+    ]
+  },
+  {
+    "id": "eq-prf-audio",
+    "title": "容性音频负载功耗降低因子 (PRF — Gruber 2026 标准口径)",
+    "paper": "Gruber et al. (JSSC & CICC 2026)",
+    "eqRef": "JSSC 2026 Eq. (1) & CICC 2026 Table I",
+    "category": "音频指标与 SP-CP 基准 (Gruber 2026)",
+    "latex": "\\text{PRF} = \\frac{P_{\\text{hard-charging}}}{P_{\\text{In}}} = \\frac{f_{\\text{Out}} C_L V_{\\text{OutPP}}^2}{P_{\\text{In}}}",
+    "assumptions": "容性负载 C_L 周期性充放电至峰峰值 V_OutPP；基准为直接硬充至 V_OutPP 并硬放至地（单周期硬充耗能 C_L·V_OutPP^2）。",
+    "notes": "已由 Day 2 精读 Gruber 2026 原文核定！注意分子使用峰峰值平方 V_OutPP^2（无 1/2 因子）；PRF > 1 代表比无能量回收硬充驱动更省电，是 AP2 与 AP8 的统一对比口径。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "\\text{PRF}", "meaning": "功耗降低因子（Power Reduction Factor）", "unit": "无量纲" },
+      { "symbol": "f_{\\text{Out}}", "meaning": "输出信号驱动频率（音频 f_sig 或超声 f_US）", "unit": "Hz" },
+      { "symbol": "C_L", "meaning": "MEMS 换能器等效主导负载电容", "unit": "F" },
+      { "symbol": "V_{\\text{OutPP}}", "meaning": "输出电压峰峰值", "unit": "V" },
+      { "symbol": "P_{\\text{In}}", "meaning": "驱动系统平均总输入功耗（含能量回收净值）", "unit": "W" }
+    ]
+  },
+  {
+    "id": "eq-gruber-cicc-levels-snr",
+    "title": "双极性 SP-CP + 二进制分压器电平数、PRF 上限与 SNR/OSR 约束",
+    "paper": "Gruber et al. (IEEE CICC 2026)",
+    "eqRef": "Sec. I–II, Fig. 2",
+    "category": "音频指标与 SP-CP 基准 (Gruber 2026)",
+    "latex": "N_{\\text{Levels}} = 2^{N_{\\text{BD}}}(2 N_{\\text{SP}} + 1) + 1, \\quad \\text{PRF}_{\\max} = 2^{N_{\\text{BD}}}(2 N_{\\text{SP}} + 1), \\quad \\text{SNR} = 6.02 N + 1.76 + 10\\log_{10}(\\text{OSR})",
+    "assumptions": "N_SP 级双极性 SP-CP 级联 N_BD 级二进制电容分压器；无寄生无开关损耗极限。",
+    "notes": "15 级 SP-CP + 3 级分压器给出 249 电平（等效 7.96-bit DAC），在 100 kHz 载波 / 7 kHz 语音（OSR=7）下满足 ≥55 dB SNR 需求；但实际硅片因分压开关损耗，2 级分压（125 电平）PRF 最优（24.3–27）。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "N_{\\text{SP}}", "meaning": "双极性 SP-CP 级数（原文取 15）", "unit": "级" },
+      { "symbol": "N_{\\text{BD}}", "meaning": "二进制电容分压器级数（原文取 0–3）", "unit": "级" },
+      { "symbol": "\\text{OSR}", "meaning": "过采样率（100 kHz / (2 × 7 kHz) ≈ 7）", "unit": "无量纲" }
+    ]
+  },
+  {
+    "id": "eq-gruber-jssc-parasitics",
+    "title": "计入顶/底板寄生的双极性 SP-CP 递归输入电容与功耗方程",
+    "paper": "Gruber et al. (IEEE JSSC 2026)",
+    "eqRef": "Eq. (2)–(6)",
+    "category": "音频指标与 SP-CP 基准 (Gruber 2026)",
+    "latex": "C_{\\text{In}}[0] = C_L, \\quad C_{\\text{In}}[n] = C_{\\text{BP}} + \\frac{1}{\\frac{1}{C_{\\text{Fly}}} + \\frac{1}{C_{\\text{TP}} + C_{\\text{In}}[n-1]}}, \\quad P_{\\text{In}} = f_{\\text{Out}} V_{\\text{In}}^2 \\left(C_L + 2\\sum_{i=1}^{N_{\\text{SP}}} C_{\\text{In}}[i]\\right)",
+    "assumptions": "假设无静态泄漏且对称寄生 C_TP = C_BP；降压回撤过程凭电荷守恒无需电源补能。",
+    "notes": "定量揭示 SP-CP 对片上寄生极其敏感：3% 寄生比（MOS 电容）时 PRF 封顶 3.4，1% 寄生比（普通 MIM）封顶 5.8，必须采用 0.1% 寄生的高密度 SOI MIM 才能达到实测 PRF = 16.3–17。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "C_{\\text{In}}[n]", "meaning": "第 n 步时电源 V_In 看到的等效输入电容", "unit": "F" },
+      { "symbol": "C_{\\text{Fly}}", "meaning": "单级 SP-CP 飞跨电容（原文 3 nF）", "unit": "F" },
+      { "symbol": "C_{\\text{TP}}, C_{\\text{BP}}", "meaning": "单级顶板与底板对地寄生电容", "unit": "F" }
+    ]
+  },
+  {
+    "id": "eq-gruber-jssc-vout",
+    "title": "计入寄生的双极性 SP-CP 递归输出电压步进与峰峰值",
+    "paper": "Gruber et al. (IEEE JSSC 2026)",
+    "eqRef": "Eq. (7)–(10)",
+    "category": "音频指标与 SP-CP 基准 (Gruber 2026)",
+    "latex": "\\Delta V_{\\text{Out}}[0] = V_{\\text{In}}, \\quad \\Delta V_{\\text{Out}}[n] = \\frac{C_{\\text{Fly}}}{C_{\\text{Fly}} + C_{\\text{TP}} + C_{\\text{In}}[n-1]} \\Delta V_{\\text{Out}}[n-1], \\quad V_{\\text{OutPP}} = V_{\\text{In}} + 2\\sum_{i=1}^{N_{\\text{SP}}} \\Delta V_{\\text{Out}}[i]",
+    "assumptions": "C_TP = C_BP，每步电荷转移完全建立。",
+    "notes": "级联分压效应使高阶电压步长逐级衰减并最终导致 VCR 饱和（3% 寄生时饱和于 ~11，1% 寄生时饱和于 ~17）。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "\\Delta V_{\\text{Out}}[n]", "meaning": "第 n 级切入串联时产生的输出电压增量", "unit": "V" },
+      { "symbol": "V_{\\text{OutPP}}", "meaning": "双极性输出总峰峰值电压", "unit": "V" }
+    ]
+  },
+  {
+    "id": "eq-day4-sink-general",
+    "title": "CSCR 反向（Sink / 能量回收）通用精确电荷方程（Y → −Y 定理）",
+    "paper": "Day 4 Python 精确求解 (基于 Butzen 2019 拓扑时间反演)",
+    "eqRef": "AP4 反向解析解 (Python 1e-16 核验)",
+    "category": "本课题 M=N=4 音频专项",
+    "latex": "\\frac{q_{\\text{out,sink}}}{C_{\\text{tot}}} = -\\frac{MN + M - 2}{(M+1)(N+1)} V_{\\text{in}} - \\frac{M + N + 4}{(M+1)(N+1)} V_{\\text{out}}, \\qquad \\frac{q_{\\text{in,sink}}}{C_{\\text{tot}}} = \\frac{1}{M+1} V_{\\text{in}} - \\frac{M+2}{M+1} V_{\\text{out}}",
+    "assumptions": "将 2(1+M+N) 相时钟顺序严格反转；稳态完全建立；Vss = 0；无论是否启用 Outphasing 均严格成立。",
+    "notes": "严格对应等效回转器网络中 R_A, R_B, R_C 保持不变、仅回转跨导 Y 精确反号（Y → −Y）；跨 M,N ∈ {2,4,6,8,30} 均已由 Python 矩阵与显式 9 核时域仿真验证至 4.44×10^-16。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "q_{\\text{out,sink}}", "meaning": "反向模式下单周期流向 V_out 的净电荷（负值表示从负载抽取电荷）", "unit": "C" },
+      { "symbol": "q_{\\text{in,sink}}", "meaning": "反向模式下单周期流出 V_in 的净电荷（负值表示向电源回灌能量）", "unit": "C" }
+    ]
+  },
+  {
+    "id": "eq-day4-m4-sink",
+    "title": "本课题特化：M = N = 4 反向（Sink）精确电荷方程与净回收阈值",
+    "paper": "Day 4 Python 实证 (AP2 / AP4)",
+    "eqRef": "M=N=4 反向方程",
+    "category": "本课题 M=N=4 音频专项",
+    "latex": "\\frac{q_{\\text{out,sink}}}{C_{\\text{tot}}} = -0.72 V_{\\text{in}} - 0.48 V_{\\text{out}}, \\qquad \\frac{q_{\\text{in,sink}}}{C_{\\text{tot}}} = 0.20 V_{\\text{in}} - 1.20 V_{\\text{out}} < 0 \\iff \\text{VCR} > \\frac{1}{6}",
+    "assumptions": "M = N = 4（9 核 18 相反向步进）；忽略开关导通电阻。",
+    "notes": "在 VCR = 0.5 处与正向严格对称（±0.96）；在 VCR = 0.7 处达峰值能量回收效率 86.58%；低于 VCR = 1/6 (16.7%) 时内耗大于回收能量，不再净回馈电源。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "\\text{VCR} > 1/6", "meaning": "M=N=4 实现净能量回馈至 V_in 的最低电压转换比阈值", "unit": "无量纲" }
+    ]
+  },
+  {
+    "id": "eq-day4-prf-envelope",
+    "title": "CSCR (M=N) 驱动容性负载的中点理论 PRF 包络公式",
+    "paper": "Day 4 理论推导 + Python 仿真核验 (AP2 / AP4)",
+    "eqRef": "AP2 容性 PRF 上限",
+    "category": "本课题 M=N=4 音频专项",
+    "latex": "\\text{PRF}_{\\text{mid-rail,ideal}}(M=N) = \\frac{q_{\\text{out}}}{q_{\\text{in,fwd}} + q_{\\text{in,sink}}} \\cdot \\frac{V_{\\text{pp}}}{V_{\\text{in}}} = (M + 2)\\,\\frac{V_{\\text{pp}}}{V_{\\text{in}}}",
+    "assumptions": "输出信号围绕中点 V_in/2 往返摆动幅值 V_pp，无控制抖振及外在开关驱动损耗。",
+    "notes": "对 M=N=4 给出 PRF ≈ 6·(V_pp/V_in)（0 dBFS V_pp=0.7Vin 实测 3.41，-6 dBFS 实测 2.00，-20 dBFS 实测 0.44），揭示了全摆幅飞跨电容架构在小信号下 PRF 随 V_pp 线性下降的物理规律。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "V_{\\text{pp}}", "meaning": "容性负载上的音频输出峰峰值电压", "unit": "V" },
+      { "symbol": "M", "meaning": "对称软充电中间相数 (M = N)", "unit": "无量纲" }
+    ]
+  },
+  {
+    "id": "eq-day4-packet-step",
+    "title": "9 核 18 相 CSCR 单拍离散电荷包电压步长与音频峰值电流",
+    "paper": "Day 3 / Day 4 系统定尺 (AP2 / AP3)",
+    "eqRef": "AP3 定尺准则",
+    "category": "本课题 M=N=4 音频专项",
+    "latex": "\\Delta V_{\\text{pkt}} \\approx \\frac{q_{\\text{out}}}{18 C_L} \\approx \\frac{0.96\\, V_{\\text{in}} C_{\\text{tot}}}{18 C_L}, \\qquad I_{\\text{peak}} = \\pi f_{\\text{sig}} C_L V_{\\text{pp}} \\implies f_{\\text{sw,max}} \\ge \\frac{\\pi f_{\\text{audio,max}} C_L V_{\\text{pp}}}{0.72\\, V_{\\text{in}} C_{\\text{tot}}}",
+    "assumptions": "18 相均匀错相注入；最恶劣峰值电流按高 VCR 处 q_out/C_tot ≥ 0.72·Vin 留裕量。",
+    "notes": "直接指导 AP3 中 C_tot / C_L 比值与 VCO 最高开关频率选型：C_tot/C_L 越小纹波与小信号死区失真越低，但所需最高开关频率越高。",
+    "verificationTag": "derived",
+    "symbols": [
+      { "symbol": "\\Delta V_{\\text{pkt}}", "meaning": "单个 NOC 时钟拍造成的输出电压阶跃", "unit": "V" },
+      { "symbol": "I_{\\text{peak}}", "meaning": "正弦驱动容性负载 C_L 所需峰值无功电流", "unit": "A" },
+      { "symbol": "f_{\\text{sw,max}}", "meaning": "满足音频带宽满摆幅斜率所需的最低 VCO 峰值频率", "unit": "Hz" }
+    ]
+  },
+  {
+    "id": "eq-audio-thdn",
+    "title": "统一音频带宽总谐波失真加噪声 (THD+N)",
+    "paper": "Aufgabenstellung & AES17 音频测试口径 (AP2 / AP8)",
+    "eqRef": "AP8 统一评测公式",
+    "category": "音频指标与 SP-CP 基准 (Gruber 2026)",
+    "latex": "\\text{THD+N} = \\frac{\\sqrt{\\sum_{k=2}^{K_{\\max}} V_k^2 + V_{\\text{noise,BW}}^2}}{V_1} \\times 100\\%, \\qquad \\text{THD+N}_{\\text{dB}} = 20\\log_{10}\\left(\\frac{\\text{THD+N}}{100\\%}\\right)",
+    "assumptions": "在统一激励频率 f_sig（如 1 kHz）、统一测量带宽 BW（20 Hz–20 kHz 音频带）与统一电平（0 / -6 / -20 dBFS）下经相干 FFT 计算。",
+    "notes": "对比 CSCR、SP-CP 与 Class-D 时必须保持三要素完全一致，避免跨带宽误判。",
+    "verificationTag": "verified",
+    "symbols": [
+      { "symbol": "V_1", "meaning": "基波频率 f_sig 的频谱幅值", "unit": "V" },
+      { "symbol": "V_k", "meaning": "带内第 k 次谐波幅值", "unit": "V" },
+      { "symbol": "V_{\\text{noise,BW}}", "meaning": "测量带宽内非基波非谐波噪声均方根值", "unit": "V" }
+    ]
+  }
+]

@@ -1,0 +1,482 @@
+[
+  {
+    "id": "term-cscr",
+    "en": "CSCR (Continuously Scalable-Conversion-Ratio)",
+    "de": "Kontinuierlich skalierbares Übersetzungsverhältnis (CSCR-Wandler)",
+    "zh": "连续可调变比（开关电容变换器）",
+    "explanationZh": "利用高级多相软充电使飞跨电容电压在 0 至 Vin 间大幅摆动，从而在单一拓扑内消除固定理想变比限制、实现宽电压范围高效率转换并呈现回转器特性的开关电容架构。",
+    "explanationDe": "Eine Einzeltopologie-SC-Wandlerarchitektur, die durch mehrphasiges Soft-Charging große Spannungshübe am Flying-Kondensator effizient ermöglicht, kein festes iVCR besitzt und sich über einen weiten Spannungsbereich wie ein Gyrator verhält.",
+    "source": "Butzen 2019, Sec. I–II; Aufgabenstellung",
+    "tags": ["CSCR", "Butzen 2019", "核心架构"]
+  },
+  {
+    "id": "term-sc-converter",
+    "en": "Switched-Capacitor (SC) Converter",
+    "de": "Switched-Capacitor-Wandler (SC-Wandler / Ladungspumpe)",
+    "zh": "开关电容变换器",
+    "explanationZh": "仅由开关晶体管和电容组成、无需功率电感的电能变换器，天然兼容标准 CMOS 全片集成，但传统拓扑面临电荷共享损耗与固定变比制约。",
+    "explanationDe": "Ein spulenloser Leistungswandler ausschließlich aus Schaltern und Kondensatoren, ideal für die monolithische CMOS-Integration, bei konventionellen Topologien jedoch auf diskrete rationale Übersetzungsverhältnisse beschränkt.",
+    "source": "Butzen 2016/2017/2019, Sec. I",
+    "tags": ["SC", "基础拓扑"]
+  },
+  {
+    "id": "term-vcr-ivcr",
+    "en": "Voltage Conversion Ratio (VCR / iVCR)",
+    "de": "Spannungsübersetzungsverhältnis (VCR / ideales VCR, iVCR)",
+    "zh": "电压转换比 / 理想电压转换比",
+    "explanationZh": "VCR 定义为输出与输入电压之比 Vout/Vin；iVCR 是传统固定拓扑在无载、零压摆时的理想有理数变比（如 1/2, 1/3）。CSCR 打破了 iVCR 限制。",
+    "explanationDe": "Das Verhältnis von Ausgangs- zu Eingangsspannung (VCR = Vout/Vin). Das iVCR bezeichnet das feste ideale Übersetzungsverhältnis klassischer SC-Topologien im Leerlauf; CSCR-Wandler überwinden diese Beschränkung.",
+    "source": "Butzen 2019, Sec. I, Fig. 1–2",
+    "tags": ["CSCR", "Butzen 2019", "指标"]
+  },
+  {
+    "id": "term-gyrator",
+    "en": "Gyrator",
+    "de": "Gyrator (Impedanzwandler / Transkonduktanz-Zweitor)",
+    "zh": "回转器",
+    "explanationZh": "一种无损线性二端口网络，其中一端电流仅与另一端电压成正比（Iin = Y·Vout, Iout = Y·Vin）。CSCR 在 M,N 趋于无穷时收敛为以开关频率 fsw 线性可控的回转器。",
+    "explanationDe": "Ein verlustloses lineares Zweitor, bei dem der Strom eines Tors proportional zur Spannung des anderen Tors ist (Transkonduktanz Y). Im CSCR-Audioverstärker ermöglicht dies eine direkte Steuerung des Ausgangsstroms über die Schaltfrequenz fsw.",
+    "source": "Butzen 2019, Sec. III-A, Eq. (5)–(9), Fig. 9",
+    "tags": ["CSCR", "Butzen 2019", "建模", "AP2"]
+  },
+  {
+    "id": "term-flying-capacitor",
+    "en": "Flying Capacitor (C_fly / C_F)",
+    "de": "Fliegender Kondensator / Pumpkondensator (Flying-Kapazität)",
+    "zh": "飞跨电容",
+    "explanationZh": "在开关电容变换器各时钟相间动态切换极板连接以搬运电荷的储能电容。CSCR 允许其两端电压在 0 到 Vin 之间大幅摆动。",
+    "explanationDe": "Der geschaltete Speicherkondensator in einem SC-Wandler, dessen Anschlüsse zyklisch umgeschaltet werden, um Ladung zwischen Eingang, internen Knoten und Ausgang zu transferieren.",
+    "source": "Butzen 2016/2017/2019; Huang 2024",
+    "tags": ["SC", "元件"]
+  },
+  {
+    "id": "term-soft-charging",
+    "en": "Soft-Charging (Adiabatic Charging)",
+    "de": "Weiches Laden / Adiabatisches Laden (Soft-Charging)",
+    "zh": "软充电（绝热充电）",
+    "explanationZh": "将电容的大电压跳变拆分为 S 个微小电压步进（通过多相中间节点或电感辅助），使单次转移的电荷共享损耗降低至硬充电的 1/S。",
+    "explanationDe": "Aufteilung eines großen Ladungstransfers auf S kleine Spannungsschritte über Zwischenknoten (z. B. durch mehrphasige Kerne), wodurch die Umladeverluste (Charge-Sharing-Verluste) um den Faktor S reduziert werden.",
+    "source": "Butzen 2017, Sec. II; Butzen 2019, Eq. (2)",
+    "tags": ["Soft-Charging", "Butzen 2017", "Butzen 2019"]
+  },
+  {
+    "id": "term-hard-charging",
+    "en": "Hard-Charging",
+    "de": "Hartes Laden (Hard-Charging)",
+    "zh": "硬充电",
+    "explanationZh": "电容直接连接到电位差显著的恒压源或另一电容上完成一次性电荷转移，耗散能量 E = 0.5·C·(ΔV)^2，损耗与压差平方成正比。",
+    "explanationDe": "Direktes Verbinden eines Kondensators mit einer festen Spannungsquelle oder einem Kondensator abweichender Spannung, wobei zwingend eine Verlustenergie proportional zum Quadrat des Spannungssprungs (ΔV)^2 entsteht.",
+    "source": "Butzen 2017, Sec. II-D; Butzen 2019, Sec. I",
+    "tags": ["Soft-Charging", "损耗"]
+  },
+  {
+    "id": "term-charge-sharing-loss",
+    "en": "Charge-Sharing Loss (P_CS / E_cs)",
+    "de": "Ladungsausgleichsverlust / Umladeverlust (Charge-Sharing-Verlust)",
+    "zh": "电荷共享损耗",
+    "explanationZh": "两个不同电压的电容或电压源通过开关连接平衡电位时不可避免耗散在开关导通电阻中的能量，在完全建立假设下仅取决于 C 与 (ΔV)^2 而与导通电阻阻值无关。",
+    "explanationDe": "Die bei der Potenzialangleichung von Kapazitäten in den Schaltern dissipierte Verlustleistung. Im Slow-Switching-Limit ist sie unabhängig vom Schalterwiderstand und skaliert quadratisch mit dem Spannungshub ΔV.",
+    "source": "Butzen 2019, Eq. (1)–(2); Huang 2024, Sec. (a)–(b)",
+    "tags": ["损耗", "Butzen 2019", "Huang 2024"]
+  },
+  {
+    "id": "term-outphasing",
+    "en": "Outphasing",
+    "de": "Phasenversatz-Überlappung / Outphasing",
+    "zh": "移相合并（Outphasing）",
+    "explanationZh": "CSCR 中将奇偶拍时间互斥的相邻软充电节点合并为同一物理轨，同时将软充电相持续时间加倍的技术，使中间节点与对应开关数量减半且不改变稳态电荷特性。",
+    "explanationDe": "Verfahren zur zeitlichen Zusammenlegung nicht kollidierender Zwischenknoten bei Verdopplung der Soft-Charging-Phasendauer relativ zu den Cornerstone-Phasen; halbiert sowohl die Anzahl der Zwischenknoten als auch der zugehörigen Schalter.",
+    "source": "Butzen 2019, Sec. II-C, Fig. 7",
+    "tags": ["CSCR", "Outphasing", "Butzen 2019", "AP3"]
+  },
+  {
+    "id": "term-cornerstone-phase",
+    "en": "Cornerstone Phase (D1 / D2)",
+    "de": "Ecksteinphase / Ankerphase (Cornerstone-Phase)",
+    "zh": "基石相",
+    "explanationZh": "不含软充电时决定拓扑骨架的时钟相，此时飞跨电容顶底两板均直接连接至变换器外部端口。改进 CSCR 仅保留 D1(Vout, Vss) 与 D2(Vin, Vout) 两个基石相。",
+    "explanationDe": "Taktphase, in der beide Anschlüsse des Flying-Kondensators direkt mit externen Wandlerklemmen verbunden sind. In der verbesserten CSCR-Topologie verbleiben exakt zwei Cornerstone-Phasen: D1 (Vout, Vss) und D2 (Vin, Vout).",
+    "source": "Butzen 2019, Sec. II-B, Fig. 5–7",
+    "tags": ["CSCR", "Butzen 2019", "相序"]
+  },
+  {
+    "id": "term-bottom-plate-parasitic",
+    "en": "Bottom-Plate Parasitic Capacitance (C_BP)",
+    "de": "Bottom-Plate-Parasitärkapazität (Substratkopplungskapazität)",
+    "zh": "底板寄生电容",
+    "explanationZh": "片上飞跨电容底极板对衬底或阱的寄生电容（通常以比例 α_BP = C_BP/C_fly 表征）。在常规全集成 SC 中限制效率天花板，而在 CSCR 中因极板天然被软充电而损耗大降。",
+    "explanationDe": "Die parasitäre Koppelkapazität der unteren Kondensatorplatte zum Substrat (Verhältnis α_BP = C_BP/C_fly). Während sie klassische integrierte SC-Wandler stark limitiert, wird sie im CSCR intrinsisch weich geladen.",
+    "source": "Butzen 2016, Sec. I–II; Butzen 2019, Sec. III-C",
+    "tags": ["损耗", "Butzen 2016", "Butzen 2019"]
+  },
+  {
+    "id": "term-ssl-fsl",
+    "en": "SSL / FSL (Slow / Fast Switching Limit)",
+    "de": "Langsames / Schnelles Schaltlimit (SSL / FSL)",
+    "zh": "慢开关极限 / 快开关极限",
+    "explanationZh": "常规 SC 输出阻抗建模的两大渐近极限：SSL 假设电荷完全转移（电容充放电损耗主导，R_SSL ∝ 1/(fsw·C)）；FSL 假设开关电阻主导（电容近似恒压源，R_FSL ∝ 1/Gtot）。注意 CSCR 无封闭形式 FSL 近似。",
+    "explanationDe": "Asymptotische Verlustgrenzen klassischer SC-Wandler: Im SSL dominieren kapazitive Umladeverluste (vollständiger Ladungsausgleich), im FSL die ohmschen Schalterwiderstände. Für CSCR existiert wegen der großen Kondensatorspannungshübe keine geschlossene FSL-Näherung.",
+    "source": "Butzen 2016, Sec. III-A; Butzen 2019, Sec. III-B",
+    "tags": ["建模", "损耗", "Butzen 2016", "Butzen 2019"]
+  },
+  {
+    "id": "term-spcr",
+    "en": "SPCR (Scalable Parasitic Charge Redistribution)",
+    "de": "Skalierbare parasitäre Ladungsumverteilung (SPCR)",
+    "zh": "可扩展寄生电荷再分配",
+    "explanationZh": "Butzen 2016 提出的核间寄生电荷绝热共享技术：在移相核间增设 CRS 个底板充放电中间态，使底板寄生损耗降低 CRS+1 倍，为后续 CSCR 多核电荷共享奠基。",
+    "explanationDe": "Von Butzen & Steyaert (2016) eingeführte Technik zur mehrstufigen Umverteilung parasitärer Bottom-Plate-Ladung zwischen phasenverschobenen Kernen, wodurch die BP-Verluste um den Faktor (CRS + 1) sinken.",
+    "source": "Butzen 2016, Sec. II-B, Eq. (2)",
+    "tags": ["Soft-Charging", "Butzen 2016"]
+  },
+  {
+    "id": "term-msc-so",
+    "en": "MSC / Stage Outphasing (SO)",
+    "de": "Mehrphasiges Soft-Charging (MSC) / Stufen-Outphasing (SO)",
+    "zh": "多相软充电 / 级间移相",
+    "explanationZh": "Butzen 2017 在 Dickson SC 上提出的两项高级多相技术：SO 通过级间 90° 移相零新增开关即令电荷共享损耗减半；MSC 拆分 M 条中间轨进一步压缩损耗，两者联合令损耗降低 S=2M 倍。",
+    "explanationDe": "Zwei Advanced-Multiphasing-Verfahren für Dickson-Wandler: SO halbiert Charge-Sharing-Verluste ohne zusätzliche Leistungsschalter durch 90°-Versatz; MSC unterteilt Zwischenknoten in M Pfade. Kombiniert sinken die Verluste um S = 2M.",
+    "source": "Butzen 2017, Sec. II-B & II-C, Eq. (4)–(6)",
+    "tags": ["Soft-Charging", "Butzen 2017"]
+  },
+  {
+    "id": "term-gearbox-sc",
+    "en": "Gearbox SC Converter",
+    "de": "Gearbox-SC-Wandler (Mehrfach-Übersetzungs-SC-Wandler)",
+    "zh": "齿轮箱式多变比开关电容变换器",
+    "explanationZh": "将多套固定变比 SC 拓扑集成并按输出电压动态切换的传统宽范围方案，具有锯齿形效率曲线，存在串联开关叠加、切换控制损耗高与功率密度低等缺陷。",
+    "explanationDe": "Konventioneller SC-Wandler, der mehrere diskrete Topologien kombiniert und umschaltet, was zu einer typischen Sägezahn-Wirkungsgradkurve, zusätzlichem Schalter-Serienwiderstand und hohem Steuerungsaufwand führt.",
+    "source": "Butzen 2019, Sec. I, Fig. 2",
+    "tags": ["SC", "Butzen 2019", "对比基准"]
+  },
+  {
+    "id": "term-rcsc",
+    "en": "RCSC (Reconfigurable-V_CF CSC)",
+    "de": "Rekonfigurierbarer CSCR-Wandler mit anpassbarer V_CF-Stufung (RCSC)",
+    "zh": "飞跨电压步长可重构 CSCR",
+    "explanationZh": "Wang/Huang (ISSCC 2023) 提出的改进型 CSCR：在总步数 M+N 不变条件下随 VCR 动态重配顶/底步数 M 与 N，使 ΔVT ≈ ΔVB，解决偏离最优 VCR 时的步长失配损耗。",
+    "explanationDe": "Weiterentwicklung des CSCR (ISSCC 2023), bei der die Aufteilung von M und N bei konstanter Gesamtkomplexität (M+N) dynamisch an das VCR angepasst wird, um ΔVT ≈ ΔVB einzustellen und den Hocheffizienzbereich zu erweitern.",
+    "source": "Huang 2024, Sec. (b), Fig. 2(b), Ref. [7]",
+    "tags": ["CSCR", "Huang 2024", "演进"]
+  },
+  {
+    "id": "term-source-sink",
+    "en": "Source / Sink Operation",
+    "de": "Quellen- / Senkenbetrieb (Quelle / Senke)",
+    "zh": "源模式 / 汇模式（双向运行）",
+    "explanationZh": "放大器或变换器向负载输出正电流（Source/供电）或从容性负载吸收回灌电流（Sink/能量回收）的双向能力。本课题 AP4 通过反转 CSCR 相序实现双向切换。",
+    "explanationDe": "Bidirektionaler Betrieb einer Endstufe als Stromquelle (Liefern von Energie an die Last) und als Stromsenke (Rückspeisen von Energie aus kapazitiven Lasten zurück in die Versorgung), hier realisiert durch Umkehr der Phasenfolge.",
+    "source": "Aufgabenstellung, Ziele & AP4",
+    "tags": ["音频放大器", "AP4", "双向运行"]
+  },
+  {
+    "id": "term-energy-recovery",
+    "en": "Energy Recovery",
+    "de": "Energierückgewinnung",
+    "zh": "能量回收",
+    "explanationZh": "在驱动压电/MEMS 等强容性声学负载时，在信号下降沿将存储在负载电容中的无功静电能无损或低损泵回输入电源而非耗散为热量，是提升容性负载 PRF 的关键。",
+    "explanationDe": "Rückführung der in kapazitiven Lasten (z. B. Piezo-MEMS-Lautsprecher) gespeicherten elektrostatischen Energie in die Versorgungsspannung während fallender Signalflanken zur drastischen Reduktion der Verlustleistung.",
+    "source": "Aufgabenstellung, Ziele & AP4",
+    "tags": ["音频放大器", "AP4", "容性负载"]
+  },
+  {
+    "id": "term-prf",
+    "en": "Power Reduction Factor (PRF)",
+    "de": "Leistungsreduktionsfaktor (Power Reduction Factor, PRF)",
+    "zh": "功耗降低因子",
+    "explanationZh": "评价容性负载（如 Piezo-MEMS 扬声器）驱动器能效的核心指标：定义为常规无能量回收线性/Class-AB 驱动器消耗的功率与采用能量回收驱动器实测功耗之比（PRF 越大越省电）。",
+    "explanationDe": "Zentrale Effizienzkennzahl für kapazitive Lasttreiber: Verhältnis der Leistungsaufnahme eines konventionellen Treibers ohne Energierückgewinnung (z. B. Class-AB) zur tatsächlichen Leistungsaufnahme des betrachteten Treibers.",
+    "source": "Aufgabenstellung, Ziele & AP2; Gruber 2026",
+    "tags": ["音频放大器", "指标", "AP2", "AP8"]
+  },
+  {
+    "id": "term-thdn",
+    "en": "THD+N (Total Harmonic Distortion plus Noise)",
+    "de": "Gesamtklirrfaktor plus Rauschen (THD+N)",
+    "zh": "总谐波失真加噪声",
+    "explanationZh": "输出信号中所有谐波分量与带内噪声均方根之和与基波信号之比（常以 % 或 dB 表示）。任务书强调不同架构对比必须在相同信号频率、测量带宽与电平（含 -20 dBFS）下进行。",
+    "explanationDe": "Verhältnis der Effektivwertsumme aller Oberwellen und des Rauschens zur Grundwelle im Audioband. Vergleiche zwischen CSCR, SP-CP und Class-D erfordern zwingend identische Messmethodik (Frequenz, Bandbreite, Pegel).",
+    "source": "Aufgabenstellung, Ziele & AP8",
+    "tags": ["音频放大器", "指标", "AP2", "AP8"]
+  },
+  {
+    "id": "term-output-ripple",
+    "en": "Output Voltage Ripple",
+    "de": "Ausgangsspannungsrippel (Restwelligkeit)",
+    "zh": "输出电压纹波",
+    "explanationZh": "开关电容离散电荷包注入输出节点引发的周期性高频电压波动。CSCR 的多移相核（9 核 18 相）可显著提高等效纹波频率并压低纹波幅度，但在低频 fsw 调制（小信号）时需重点评估。",
+    "explanationDe": "Hochfrequente periodische Spannungsschwankung am Ausgang infolge diskreter Ladungspakete. Die 9-Kern-/18-Phasen-Struktur reduziert den Rippel erheblich, doch bei niedrigen Schaltfrequenzen fsw steigt die Restwelligkeit an.",
+    "source": "Aufgabenstellung, AP2; Butzen 2016/2019",
+    "tags": ["指标", "AP2", "音频放大器"]
+  },
+  {
+    "id": "term-closed-loop",
+    "en": "Closed-Loop Control",
+    "de": "Geschlossener Regelkreis (Rückkopplung)",
+    "zh": "闭环控制",
+    "explanationZh": "将实际输出音频电压反馈并与参考输入比较，实时调节 VCO 频率 fsw 与源/汇方向位。对于 M=N=4 尤为关键，用于抑制 -0.48·Vout 非理想回转器跌落导致的谐波失真。",
+    "explanationDe": "Rückführung der Ausgangsspannung zum Vergleich mit dem Audiosollwert zur dynamischen Nachführung von fsw und Stromrichtung; entscheidend zur Linearisierung der endlichen M=N=4-CSCR-Kennlinie (AP5).",
+    "source": "Aufgabenstellung, AP5 & Abgrenzung",
+    "tags": ["控制", "AP5", "音频放大器"]
+  },
+  {
+    "id": "term-vco",
+    "en": "VCO (Voltage-Controlled Oscillator)",
+    "de": "Spannungsgesteuerter Oszillator (VCO)",
+    "zh": "压控振荡器",
+    "explanationZh": "在 AP5 闭环方案中将误差放大器输出的模拟控制电压映射为 CSCR 时钟频率 fsw 的核心模块，配合 18 相非交叠时钟发生器与方向控制位共同调节输出电流大小与方向。",
+    "explanationDe": "Steuerblock in AP5, der das Fehlersignal des Reglers in die Schaltfrequenz fsw des CSCR-Wandlers übersetzt und zusammen mit einem Richtungsbit den Ausgangsstrom stufenlos regelt.",
+    "source": "Aufgabenstellung, AP5",
+    "tags": ["控制", "AP5"]
+  },
+  {
+    "id": "term-btl",
+    "en": "Bridge-Tied Load (BTL)",
+    "de": "Brückenschaltung (Bridge-Tied Load, BTL)",
+    "zh": "桥接负载（全桥双极性输出）",
+    "explanationZh": "由两个反相驱动的单极性 CSCR 输出级分别连接负载两端构成 H 桥结构（AP6 可选），无需直流隔直大电容即可在单电源供电下实现双极性音频电压摆幅（峰峰值加倍）。",
+    "explanationDe": "Differenzielle Ansteuerung einer Last zwischen zwei gegenphasig betriebenen unipolaren CSCR-Endstufen (AP6 optional), um ohne Koppelkondensator ein bipolares Ausgangssignal mit doppeltem Spannungshub zu erzeugen.",
+    "source": "Aufgabenstellung, AP6",
+    "tags": ["音频放大器", "AP6", "拓扑"]
+  },
+  {
+    "id": "term-piezo-mems",
+    "en": "Capacitive Load / Piezo-MEMS Microspeaker",
+    "de": "Kapazitive Last / Piezo-MEMS-Mikrolautsprecher",
+    "zh": "容性负载 / 压电 MEMS 微型扬声器",
+    "explanationZh": "以压电薄膜驱动的新型微型扬声器，在电学上主要表现为容性阻抗（数 nF 至数十 nF 级），功率主要为充放电无功功率，极其适合具备能量回收功能的开关电容音频驱动器。",
+    "explanationDe": "Elektroakustischer Mikrowandler auf Piezo-Basis mit überwiegend kapazitiver Eingangsimpedanz; profitiert massiv von spulenlosen SC-Treibern mit bidirektionaler Energierückgewinnung.",
+    "source": "Aufgabenstellung, Motivation & AP3",
+    "tags": ["音频放大器", "AP3", "负载模型"]
+  },
+  {
+    "id": "term-sp-cp",
+    "en": "SP-CP (Series-Parallel Charge Pump with Binary Divider)",
+    "de": "Seriell-Parallel-Ladungspumpe mit binärem kapazitivem Teiler (SP-CP)",
+    "zh": "带二进制电容分压器的串并联电荷泵",
+    "explanationZh": "Gruber et al. (TUM/Infineon, 2026) 采用的 MEMS 驱动参考架构，可产生多达 249 个离散电压电平，开环超声调制实现高电压（44 Vpp）与高 PRF（达 27），是本课题 AP2/AP8 的核心对比基准。",
+    "explanationDe": "Referenzarchitektur nach Gruber et al. (TUM/Infineon, 2026) für MEMS-Lautsprecher mit bis zu 249 diskreten Spannungspegeln ohne Rückkopplung für Ultraschall-Modulation; dient in AP2/AP8 als Vergleichsmaßstab.",
+    "source": "Aufgabenstellung, Motivation, AP2 & AP8",
+    "tags": ["对比基准", "Gruber 2026", "AP2", "AP8"]
+  },
+  {
+    "id": "term-pmt",
+    "en": "Phase-Merging-Turbo (PMT)",
+    "de": "Phase-Merging-Turbo-Technik (PMT)",
+    "zh": "相合并涡轮技术",
+    "explanationZh": "Butzen et al. (ISSCC 2023) 面向 4-nm 极高电流密度 CSCR 提出的技术：重载时合并部分内部软充电轨以并联走线与开关电阻、提升重载效率，代价是轻载效率下降。",
+    "explanationDe": "Technik (ISSCC 2023) zur Reduktion parasitärer PDN- und Schalterwiderstände bei Schwerlast durch Zusammenlegen interner Soft-Charging-Schienen, was den Schwerlast-Wirkungsgrad auf Kosten der Leichtlast-Effizienz verbessert.",
+    "source": "Huang 2024, Sec. (d), Fig. 2(d), Ref. [9]",
+    "tags": ["CSCR", "Huang 2024", "演进"]
+  },
+  {
+    "id": "term-cf-idling",
+    "en": "Flying-Capacitor Idling (C_F Idling)",
+    "de": "Abschalten/Leerlauf einzelner Flying-Kondensatoren (C_F-Idling)",
+    "zh": "飞跨电容闲置降损",
+    "explanationZh": "Wang et al. (ISSCC 2024) 在多端口 SIDO/DISO CSCR 中提出的技术：在向低压通道供电或通道切换时令部分飞跨电容暂停切换，结合 RCSC 显著压低瞬态电荷共享损耗与浪涌电流。",
+    "explanationDe": "Verfahren in SIDO/DISO-CSCR-Wandlern (ISSCC 2024), bei dem einzelne Flying-Kondensatoren bei niedriger Ausgangsspannung pausiert werden, um Charge-Sharing-Verluste beim Kanalwechsel drastisch zu senken.",
+    "source": "Huang 2024, Sec. (c), Fig. 2(c), Ref. [8]",
+    "tags": ["CSCR", "Huang 2024", "演进"]
+  },
+  {
+    "id": "term-noc",
+    "en": "Non-Overlapping Clock (NOC) Generator",
+    "de": "Nicht-überlappender Taktgenerator (NOC-Generator)",
+    "zh": "非交叠时钟发生器",
+    "explanationZh": "在相邻时钟相切换间隙插入死区时间（Dead Time），防止同一核心的不同软充电轨或外部端口被同时短接造成直通短路损耗。M=N=4 需 18 相双向 NOC 发生器。",
+    "explanationDe": "Taktgenerator mit definierter Totzeit (Dead Time) zwischen benachbarten Phasen, um Querströme (Shoot-Through) beim Umschalten der SC-Kerne sicher auszuschließen; für M=N=4 sind 18 Phasen erforderlich.",
+    "source": "Butzen 2019, Sec. IV, Fig. 13",
+    "tags": ["CSCR", "电路实现", "AP3"]
+  },
+  {
+    "id": "term-charge-completion",
+    "en": "Charge-Transfer Completion",
+    "de": "Ladungstransfer-Abschlussgrad (Ausschwinggrad)",
+    "zh": "电荷转移完成度",
+    "explanationZh": "单相导通时间内实际完成电荷转移占理想无穷时间（零电阻）转移量的百分比。Butzen 2019 Fig. 11 表明该指标从 99.93% 降至 30% 时归一化损耗由 5.6% 暴增至 35.5%，故开关尺寸不可过小。",
+    "explanationDe": "Prozentualer Anteil des innerhalb einer Taktphase tatsächlich abgeschlossenen Ladungsausgleichs. Laut Butzen 2019 (Sec. III-B, Fig. 11) bricht der Wirkungsgrad stark ein, sobald die Schalter keinen nahezu vollständigen Ausgleich zulassen.",
+    "source": "Butzen 2019, Sec. III-B, Fig. 11",
+    "tags": ["损耗", "Butzen 2019", "AP3"]
+  },
+  {
+    "id": "term-bipolar-spcp",
+    "en": "Bipolar Single-Ended SP-CP",
+    "de": "Bipolare unsymmetrische Seriell-Parallel-Ladungspumpe",
+    "zh": "双极性单端串并联电荷泵",
+    "explanationZh": "Gruber (JSSC 2026) 提出的改进型 SP-CP：每级仅增设一个下拉开关即可在单端输出正负双极性高压（-N_SP·Vin 至 (N_SP+1)·Vin），相比单极性 SP-CP 几乎翻倍 VCR 与 PRF 且省面积超 50%，并保持恒定均值电压 Vin/2。",
+    "explanationDe": "Erweiterte SP-CP nach Gruber (JSSC 2026), die ohne Vollbrücke positive und negative Ausgangsspannungen erzeugt; verdoppelt nahezu VCR und PRF bei über 50 % Flächenersparnis und konstantem Mittelwert Vin/2.",
+    "source": "Gruber JSSC 2026, Sec. II, Fig. 2",
+    "tags": ["Gruber 2026", "SP-CP", "对比基准", "Day 2"]
+  },
+  {
+    "id": "term-binary-cap-divider",
+    "en": "Binary Capacitive Divider",
+    "de": "Binärer kapazitiver Spannungsteiler",
+    "zh": "二进制电容分压器",
+    "explanationZh": "Gruber (CICC 2026) 级联在 SP-CP 末级电压域的 3 级开关电容二分网络（含 CP, CN 与平衡电容 CB），将 33 电平扩展 8 倍至 249 电平（7.96-bit），仅增 9% 面积并将 PRF 最高推至 27。",
+    "explanationDe": "Dreistufiger geschalteter kapazitiver Spannungsteiler am Ausgang einer SP-CP (mit Ausgleichskapazität CB), der die Stufenzahl von 33 auf 249 (7,96 Bit) verachtfacht und bei 2 Stufen den PRF um 47 % steigert.",
+    "source": "Gruber CICC 2026, Sec. II–III, Fig. 2 & Fig. 5",
+    "tags": ["Gruber 2026", "SP-CP", "Day 2"]
+  },
+  {
+    "id": "term-ultrasonic-modulation",
+    "en": "Ultrasonic Modulation MEMS Speaker",
+    "de": "Ultraschall-Modulations-MEMS-Lautsprecher",
+    "zh": "超声调制 MEMS 扬声器",
+    "explanationZh": "将人耳语音基带（如 7 kHz）幅度调制到 100 kHz 超声载波上驱动 MEMS 振膜，依靠声学解调还原可听声音的技术路线；是 Gruber 2026 的目标应用，与本课题“音频基带直驱”形成鲜明对比。",
+    "explanationDe": "Lautsprecherkonzept, bei dem das Audiosignal auf einen Ultraschallträger (z. B. 100 kHz) amplitudenmoduliert und akustisch demoduliert wird; Abgrenzungsmerkmal zur direkten Audioband-Ansteuerung dieser Arbeit.",
+    "source": "Gruber CICC 2026, Sec. I; Aufgabenstellung",
+    "tags": ["Gruber 2026", "音频放大器", "AP1", "Day 2"]
+  },
+  {
+    "id": "term-pmut-cmut",
+    "en": "PMUT / CMUT",
+    "de": "Piezoelektrischer / Kapazitiver mikromechanischer Ultraschallwandler (PMUT / CMUT)",
+    "zh": "压电 / 电容式微机械超声换能器",
+    "explanationZh": "两类典型 MEMS 声学换能器，电学端口均以静态电容 CL 占主导，需高压或低损耗容性驱动；部分 PMUT/CMUT 还需要外部直流偏置电压（如 Gruber JSSC 2026 的 RC 偏置网络）。",
+    "explanationDe": "Mikromechanische Schallwandler auf piezoelektrischer (PMUT) bzw. elektrostatischer (CMUT) Basis mit stark kapazitiver Eingangsimpedanz CL und oft erforderlicher Gleichspannungs-Vorspannung.",
+    "source": "Gruber JSSC 2026, Sec. I & V, Fig. 1 & Fig. 17",
+    "tags": ["Gruber 2026", "负载模型", "Day 2"]
+  },
+  {
+    "id": "term-bts-switch",
+    "en": "Bootstrapped NMOS Switch (BTS)",
+    "de": "Bootstrapped-NMOS-Schalter (BTS)",
+    "zh": "自举 NMOS 开关",
+    "explanationZh": "利用自举电容将开关栅源电压 VGS 维持在恒定高值以实现低且恒定导通电阻的模拟开关。Gruber (CICC 2026 Fig. 6) 拆分快速辅助节点 VG' 显著降低了大主开关切换时的自举电容贯通损耗。",
+    "explanationDe": "Analogschalter mit konstanter Gate-Source-Spannung über eine Bootstrap-Kapazität für linearen Einschaltwiderstand; in Gruber CICC 2026 durch einen schnellen Hilfsknoten VG' verlustoptimiert.",
+    "source": "Gruber CICC 2026, Sec. III, Fig. 6",
+    "tags": ["Gruber 2026", "电路实现", "AP3", "Day 2"]
+  },
+  {
+    "id": "term-floating-level-shifter",
+    "en": "Capacitive Floating Level-Shifter",
+    "de": "Kapazitiver potenzialfreier Pegelwandler (Floating Level-Shifter)",
+    "zh": "电容耦合浮地电平移位器",
+    "explanationZh": "通过高压耦合电容将控制脉冲跨越正负大幅漂移的隔离电压域（如 ±25 V）传递至接收域锁存器的电路，仅耦合电容需承受全摆幅高压，内部晶体管均维持低压。",
+    "explanationDe": "Pegelwandler mit Koppelkondensatoren zur Signalübertragung zwischen stark positiv und negativ schwingenden Spannungsdomänen (±25 V), sodass alle Transistoren als Niedervoltbauelemente ausführbar bleiben.",
+    "source": "Gruber JSSC 2026, Sec. IV-D, Fig. 8",
+    "tags": ["Gruber 2026", "电路实现", "Day 2"]
+  },
+  {
+    "id": "term-soi-cmos",
+    "en": "SOI CMOS (Silicon-on-Insulator)",
+    "de": "SOI-CMOS-Technologie (Silicon-on-Insulator)",
+    "zh": "绝缘体上硅 CMOS 工艺",
+    "explanationZh": "在有源硅层与衬底之间引入埋氧层实现完全体隔离并大幅降低器件寄生电容的工艺。双极性高压 SP-CP 必须依赖 SOI（防止体二极管导通及 1% 寄生上限），而低压单极性 CSCR 可采用低成本标准体硅 CMOS。",
+    "explanationDe": "Halbleiterprozess mit vergrabener Oxidschicht zur vollständigen Substrat-Isolation und Minimierung parasitärer Kapazitäten; für bipolare Hochvolt-SP-CP zwingend, für unipolare Niedervolt-CSCR nicht erforderlich.",
+    "source": "Gruber JSSC 2026, Sec. IV-B & IV-C, Fig. 6",
+    "tags": ["Gruber 2026", "工艺", "对比基准", "Day 2"]
+  },
+  {
+    "id": "term-por",
+    "en": "POR (Power-On Reset)",
+    "de": "Einschalt-Reset-Schaltung (Power-On-Reset, POR)",
+    "zh": "上电复位电路",
+    "explanationZh": "监测每个浮地电压域飞跨电容局部供电电压（带迟滞阈值 VTH/VTL）的电路，确保上电瞬间各开关处于安全并联充电态，防止直通短路与过大浪涌电流。",
+    "explanationDe": "Überwachungsschaltung mit Hysterese in jeder Spannungsdomäne, die beim Hochfahren definierte Schalterzustände erzwingt, Kurzschlüsse verhindert und den Einschaltstrom begrenzt.",
+    "source": "Gruber JSSC 2026, Sec. IV-E, Fig. 9–10",
+    "tags": ["Gruber 2026", "电路实现", "Day 2"]
+  },
+  {
+    "id": "term-class-d",
+    "en": "Class-D Audio Amplifier",
+    "de": "Klasse-D-Audioverstärker (Schaltverstärker)",
+    "zh": "D 类开关音频功率放大器",
+    "explanationZh": "通过高频 PWM 或 ΔΣ 调制驱动半桥/全桥功率管并经 LC 滤波器还原音频信号的经典高效率功放架构。线性度与大功率效率极高，但强依赖外置大电感，不适合无电感纯容性 MEMS 驱动。",
+    "explanationDe": "Hoch effizienter Schaltverstärker mit PWM- oder ΔΣ-Modulation und nachgeschaltetem LC-Filter; Referenz in AP1/AP8 mit exzellenter Linearität, jedoch stark abhängig von voluminösen externen Induktivitäten.",
+    "source": "Aufgabenstellung, AP1 & AP8",
+    "tags": ["Class-D", "对比基准", "AP1", "AP8", "Day 3"]
+  },
+  {
+    "id": "term-dbfs",
+    "en": "dBFS (Decibels Relative to Full Scale)",
+    "de": "Dezibel relativ zum Vollaussteuerungspegel (dBFS)",
+    "zh": "相对于满量程的分贝值",
+    "explanationZh": "音频信号幅度对数标度：0 dBFS 代表放大器最大不失真满摆幅输出，-20 dBFS 代表满幅的 1/10（日常听音典型电平）。任务书特别要求在 -20 dBFS 下对比各架构效率与 THD+N。",
+    "explanationDe": "Logarithmischer Pegelbezug zur maximalen Aussteuerung (0 dBFS = Vollaussteuerung, −20 dBFS = 1/10 der Maximalamplitude); zentraler Vergleichspunkt für Kleinsignal-Effizienz und THD+N in AP8.",
+    "source": "Aufgabenstellung, Ziele & AP8",
+    "tags": ["音频放大器", "指标", "AP8", "Day 3"]
+  },
+  {
+    "id": "term-dynamic-range",
+    "en": "Dynamic Range (DR)",
+    "de": "Dynamikbereich (Dynamikumfang, DR)",
+    "zh": "动态范围",
+    "explanationZh": "音频放大器最大不失真输出信号与本底噪声（通常在 -60 dBFS 小信号下测得）之间的分贝差值，衡量系统同时还原极响与极轻细节的能力。",
+    "explanationDe": "Verhältnis zwischen maximal unverzerrter Ausgangsamplitude und dem Eigenrauschen im Audioband (typisch gemessen bei −60 dBFS); wesentliche Qualitätskennzahl im Vergleich mit SP-CP und Class-D.",
+    "source": "Aufgabenstellung, Ziele",
+    "tags": ["音频放大器", "指标", "AP8", "Day 3"]
+  },
+  {
+    "id": "term-osr",
+    "en": "OSR (Oversampling Ratio)",
+    "de": "Überabtastungsverhältnis (Oversampling Ratio, OSR)",
+    "zh": "过采样率",
+    "explanationZh": "调制/开关载波频率与信号奈奎斯特带宽（2·f_BW）之比。提高 OSR 可把量化或开关噪声推向带外，按 10·log10(OSR) 提升音频带内信噪比 SNR。",
+    "explanationDe": "Verhältnis von Schalt-/Trägerfrequenz zur doppelten Signalbandbreite; eine Erhöhung der OSR verbessert das In-Band-SNR gemäß 10·log10(OSR) durch Verteilung des Rauschens über eine größere Bandbreite.",
+    "source": "Gruber CICC 2026, Sec. I",
+    "tags": ["音频放大器", "指标", "Gruber 2026", "Day 2"]
+  },
+  {
+    "id": "term-direction-bit",
+    "en": "Direction Bit (Source / Sink Flag)",
+    "de": "Richtungsbit (Vorwärts-/Rückwärts-Steuersignal)",
+    "zh": "方向控制位",
+    "explanationZh": "AP5 闭环控制器输出的一位数字逻辑信号（DIR），用于实时决定 18 相环形时钟发生器正向步进（Source 供电）还是反向步进（Sink 能量回收），与 VCO 频率 fsw 配合实现四象限电流调控。",
+    "explanationDe": "Binäres Steuersignal des geschlossenen Regelkreises in AP5, das die Umlaufrichtung des 18-Phasen-Taktgenerators zwischen Quellenbetrieb (Vorwärtsfolge) und Senkenbetrieb (Rückwärtsfolge) umschaltet.",
+    "source": "Aufgabenstellung, AP5",
+    "tags": ["控制", "AP4", "AP5", "Day 3"]
+  },
+  {
+    "id": "term-chattering-deadband",
+    "en": "Limit-Cycle Chattering & Hysteretic Deadband",
+    "de": "Grenzzyklus-Rattern (Chattering) & Hysterese-Totzone",
+    "zh": "极限环抖振与滞回死区",
+    "explanationZh": "Day 4 仿真揭示的关键闭环现象：无死区的 PI 闭环在零斜率或小信号处反复触发 Source↔Sink 往复切换，令 -20 dBFS 的 PRF 从 0.44 骤降至 0.08；加入恰当死区可消除抖振并保住理论 PRF。",
+    "explanationDe": "Hochfrequentes Hin- und Herschalten zwischen Quellen- und Senkenbetrieb nahe dem Sollwert bei fehlender Totzone, was den Kleinsignal-PRF stark mindert; eine Hysterese-Totzone unterdrückt diese Verlustzyklen.",
+    "source": "Day 4 Python Simulation (AP2/AP5)",
+    "tags": ["控制", "AP2", "AP5", "Day 4"]
+  },
+  {
+    "id": "term-packet-granularity",
+    "en": "Charge Packet Granularity (ΔV_pkt)",
+    "de": "Ladungspaket-Granularität (Einzelschritt-Spannungshub)",
+    "zh": "单拍电荷包粒度",
+    "explanationZh": "9 核 18 相 CSCR 每经过 1 个 NOC 时钟拍向负载电容 CL 注入/抽取的离散电压步长 ΔV_pkt ≈ q_out/(18·CL)。它直接决定闭环最小稳态纹波与 -20 dBFS 小信号下的失真下限。",
+    "explanationDe": "Diskreter Spannungssprung ΔV_pkt ≈ q_out/(18·CL) pro NOC-Taktphase an der Lastkapazität CL; bestimmt direkt den minimalen Ausgangsspannungsrippel sowie das Kleinsignal-THD+N-Limit.",
+    "source": "Day 3 & Day 4 Derivation (AP2/AP3)",
+    "tags": ["CSCR", "建模", "AP2", "AP3", "Day 4"]
+  },
+  {
+    "id": "term-recovery-threshold",
+    "en": "Net Energy Recovery Threshold (VCR > 1/6)",
+    "de": "Netto-Energierückgewinnungsschwelle (VCR > 1/6)",
+    "zh": "净能量回收电压阈值",
+    "explanationZh": "Day 4 精确矩阵推导发现的 M=N=4 反向运行物理边界：由 q_in,sink = 0.20·Vin - 1.20·Vout < 0 推得仅当 VCR > 1/6（约 16.7%）时才净向电源回馈能量，低于该电压时本征损耗超过回收能量。",
+    "explanationDe": "Aus der exakten Rückwärtsmatrix für M=N=4 abgeleitete Grenze (VCR > 1/6 ≈ 16,7 %): Erst oberhalb dieser Ausgangsspannung übersteigt die rückgespeiste Ladung die intrinsischen Umladeverluste (q_in,sink < 0).",
+    "source": "Day 4 Python Exact Phase Solver (AP4)",
+    "tags": ["CSCR", "AP4", "双向运行", "Day 4"]
+  },
+  {
+    "id": "term-gyrator-time-reversal",
+    "en": "Gyrator Time-Reversal Symmetry (Y → −Y)",
+    "de": "Zeitumkehrsymmetrie des Gyrators (Y → −Y)",
+    "zh": "回转器时间反演对称性",
+    "explanationZh": "Day 4 严格证明的 CSCR 双向定理：倒转 18 相时钟序列后，等效网络中的三个无源损耗电阻 RA, RB, RC 保持严格不变，仅无损回转跨导精确反号（Y → −Y）。",
+    "explanationDe": "Exakt nachgewiesene Netzwerkeigenschaft des CSCR-Wandlers: Die Umkehr der Taktphasenfolge lässt das Verlustwiderstandsnetzwerk (RA, RB, RC) exakt unverändert und invertiert ausschließlich die Gyrator-Transkonduktanz (Y → −Y).",
+    "source": "Day 4 Python Exact Phase Solver (AP2/AP4)",
+    "tags": ["CSCR", "建模", "AP4", "Day 4"]
+  },
+  {
+    "id": "term-microspeaker-model",
+    "en": "Moving-Coil Microspeaker Equivalent Circuit",
+    "de": "Ersatzschaltbild eines dynamischen Mikrolautsprechers",
+    "zh": "动圈式微型扬声器等效模型",
+    "explanationZh": "由音圈直流电阻 Re（8–64 Ω）、音圈电感 Le 与并联机械谐振支路（Rm || Lm || Cm）串联构成的阻性主导有功负载，与纯容性 Piezo-MEMS 形成 AP3/AP8 的两类互补测试负载。",
+    "explanationDe": "Elektrisches Ersatzschaltbild eines elektrodynamischen Mikrolautsprechers aus Schwingspulenwiderstand Re, Induktivität Le und mechanischem Parallelresonanzkreis (Rm || Lm || Cm); überwiegend ohmsche Wirkleistungslast.",
+    "source": "Aufgabenstellung, AP3; Day 3 Design Note",
+    "tags": ["负载模型", "AP3", "音频放大器", "Day 3"]
+  }
+]

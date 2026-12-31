@@ -1,0 +1,133 @@
+{
+  "M": 4,
+  "N": 4,
+  "forward_coeffs": {
+    "q_out_Vin": [
+      1.2,
+      "6/5"
+    ],
+    "q_out_Vout": [
+      -0.48,
+      "-12/25"
+    ],
+    "q_in_Vin": [
+      0.2,
+      "1/5"
+    ],
+    "q_in_Vout": [
+      0.72,
+      "18/25"
+    ]
+  },
+  "reverse_coeffs": {
+    "q_out_Vin": [
+      -0.72,
+      "-18/25"
+    ],
+    "q_out_Vout": [
+      -0.48,
+      "-12/25"
+    ],
+    "q_in_Vin": [
+      0.2,
+      "1/5"
+    ],
+    "q_in_Vout": [
+      -1.2,
+      "-6/5"
+    ]
+  },
+  "vcr_sweep": [
+    {
+      "vcr": 0.1,
+      "fwd_q_out": 1.152,
+      "fwd_q_in": 0.272,
+      "fwd_eff_pct": 42.35,
+      "sink_q_out": -0.768,
+      "sink_q_in": 0.08,
+      "sink_eff_pct": 0.0
+    },
+    {
+      "vcr": 0.2,
+      "fwd_q_out": 1.104,
+      "fwd_q_in": 0.344,
+      "fwd_eff_pct": 64.19,
+      "sink_q_out": -0.816,
+      "sink_q_in": -0.04,
+      "sink_eff_pct": 24.51
+    },
+    {
+      "vcr": 0.3,
+      "fwd_q_out": 1.056,
+      "fwd_q_in": 0.416,
+      "fwd_eff_pct": 76.15,
+      "sink_q_out": -0.864,
+      "sink_q_in": -0.16,
+      "sink_eff_pct": 61.73
+    },
+    {
+      "vcr": 0.4,
+      "fwd_q_out": 1.008,
+      "fwd_q_in": 0.488,
+      "fwd_eff_pct": 82.62,
+      "sink_q_out": -0.912,
+      "sink_q_in": -0.28,
+      "sink_eff_pct": 76.75
+    },
+    {
+      "vcr": 0.5,
+      "fwd_q_out": 0.96,
+      "fwd_q_in": 0.56,
+      "fwd_eff_pct": 85.71,
+      "sink_q_out": -0.96,
+      "sink_q_in": -0.4,
+      "sink_eff_pct": 83.33
+    },
+    {
+      "vcr": 0.6,
+      "fwd_q_out": 0.912,
+      "fwd_q_in": 0.632,
+      "fwd_eff_pct": 86.58,
+      "sink_q_out": -1.008,
+      "sink_q_in": -0.52,
+      "sink_eff_pct": 85.98
+    },
+    {
+      "vcr": 0.7,
+      "fwd_q_out": 0.864,
+      "fwd_q_in": 0.704,
+      "fwd_eff_pct": 85.91,
+      "sink_q_out": -1.056,
+      "sink_q_in": -0.64,
+      "sink_eff_pct": 86.58
+    },
+    {
+      "vcr": 0.8,
+      "fwd_q_out": 0.816,
+      "fwd_q_in": 0.776,
+      "fwd_eff_pct": 84.12,
+      "sink_q_out": -1.104,
+      "sink_q_in": -0.76,
+      "sink_eff_pct": 86.05
+    },
+    {
+      "vcr": 0.9,
+      "fwd_q_out": 0.768,
+      "fwd_q_in": 0.848,
+      "fwd_eff_pct": 81.51,
+      "sink_q_out": -1.152,
+      "sink_q_in": -0.88,
+      "sink_eff_pct": 84.88
+    },
+    {
+      "vcr": 1.0,
+      "fwd_q_out": 0.72,
+      "fwd_q_in": 0.92,
+      "fwd_eff_pct": 78.26,
+      "sink_q_out": -1.2,
+      "sink_q_in": -1.0,
+      "sink_eff_pct": 83.33
+    }
+  ],
+  "outphasing_verified": true
+}
